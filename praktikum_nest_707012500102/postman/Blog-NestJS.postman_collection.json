@@ -1,0 +1,582 @@
+{
+  "info": {
+    "name": "Blog NestJS - NIM",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:3000/api"
+    },
+    {
+      "key": "token_budi",
+      "value": ""
+    },
+    {
+      "key": "token_andi",
+      "value": ""
+    },
+    {
+      "key": "post_id",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "1. Auth",
+      "item": [
+        {
+          "name": "Register Budi",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": "{{base_url}}/auth/register",
+            "auth": {
+              "type": "noauth"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Budi Santoso\",\n  \"email\": \"budi@example.com\",\n  \"password\": \"praktikum123\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Register Andi",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": "{{base_url}}/auth/register",
+            "auth": {
+              "type": "noauth"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Andi Pratama\",\n  \"email\": \"andi@example.com\",\n  \"password\": \"praktikum123\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Login Budi",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": "{{base_url}}/auth/login",
+            "auth": {
+              "type": "noauth"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"budi@example.com\",\n  \"password\": \"praktikum123\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const res = pm.response.json();",
+                  "if (res.access_token) {",
+                  "  // request bernama \"Login Andi\" menyimpan ke token_andi",
+                  "  const name = pm.info.requestName.includes(\"Andi\") ? \"token_andi\" : \"token_budi\";",
+                  "  pm.collectionVariables.set(name, res.access_token);",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Login Andi",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": "{{base_url}}/auth/login",
+            "auth": {
+              "type": "noauth"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"andi@example.com\",\n  \"password\": \"praktikum123\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const res = pm.response.json();",
+                  "if (res.access_token) {",
+                  "  // request bernama \"Login Andi\" menyimpan ke token_andi",
+                  "  const name = pm.info.requestName.includes(\"Andi\") ? \"token_andi\" : \"token_budi\";",
+                  "  pm.collectionVariables.set(name, res.access_token);",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Profil Budi",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/auth/me",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token_budi}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Logout Budi",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": "{{base_url}}/auth/logout",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token_budi}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "2. Posts",
+      "item": [
+        {
+          "name": "Create Post",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": "{{base_url}}/posts",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token_budi}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "title",
+                  "type": "text",
+                  "value": "Belajar NestJS"
+                },
+                {
+                  "key": "content",
+                  "type": "text",
+                  "value": "Artikel pertama yang dibuat melalui REST API NestJS."
+                },
+                {
+                  "key": "file",
+                  "type": "file",
+                  "src": "contoh-file/belajar-nestjs.png"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const res = pm.response.json();",
+                  "if (res.id) {",
+                  "  pm.collectionVariables.set(\"post_id\", res.id);",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Get All Posts",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/posts",
+            "auth": {
+              "type": "noauth"
+            }
+          }
+        },
+        {
+          "name": "Get Post Detail",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/posts/{{post_id}}",
+            "auth": {
+              "type": "noauth"
+            }
+          }
+        },
+        {
+          "name": "Update Post",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": "{{base_url}}/posts/{{post_id}}",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token_budi}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "title",
+                  "type": "text",
+                  "value": "Belajar NestJS (Revisi)"
+                },
+                {
+                  "key": "content",
+                  "type": "text",
+                  "value": "Isi artikel setelah diubah."
+                },
+                {
+                  "key": "_method",
+                  "type": "text",
+                  "value": "PATCH"
+                },
+                {
+                  "key": "file",
+                  "type": "file",
+                  "src": "contoh-file/nestjs-revisi.png"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Update Post (Andi)",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": "{{base_url}}/posts/{{post_id}}",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token_andi}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "title",
+                  "type": "text",
+                  "value": "Belajar NestJS (Revisi)"
+                },
+                {
+                  "key": "content",
+                  "type": "text",
+                  "value": "Isi artikel setelah diubah."
+                },
+                {
+                  "key": "_method",
+                  "type": "text",
+                  "value": "PATCH"
+                },
+                {
+                  "key": "file",
+                  "type": "file",
+                  "src": "contoh-file/nestjs-revisi.png"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Delete Post (Andi)",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": "{{base_url}}/posts/{{post_id}}",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token_andi}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Delete Post (Budi)",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": "{{base_url}}/posts/{{post_id}}",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token_budi}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "3. Upload File",
+      "item": [
+        {
+          "name": "Open File",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/posts/{{post_id}}/file",
+            "auth": {
+              "type": "noauth"
+            }
+          }
+        },
+        {
+          "name": "Remove File",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": "{{base_url}}/posts/{{post_id}}",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token_budi}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "_method",
+                  "type": "text",
+                  "value": "PATCH"
+                },
+                {
+                  "key": "remove_file",
+                  "type": "text",
+                  "value": "1"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "4. Error Scenarios",
+      "item": [
+        {
+          "name": "Register Email Sama (409)",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": "{{base_url}}/auth/register",
+            "auth": {
+              "type": "noauth"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Budi Santoso\",\n  \"email\": \"budi@example.com\",\n  \"password\": \"praktikum123\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Login Password Salah (401)",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": "{{base_url}}/auth/login",
+            "auth": {
+              "type": "noauth"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"budi@example.com\",\n  \"password\": \"salah123\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Create Post Tanpa Token (401)",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": "{{base_url}}/posts",
+            "auth": {
+              "type": "noauth"
+            },
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "title",
+                  "type": "text",
+                  "value": "Belajar NestJS"
+                },
+                {
+                  "key": "content",
+                  "type": "text",
+                  "value": "Artikel pertama yang dibuat melalui REST API NestJS."
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get Post 9999 (404)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/posts/9999",
+            "auth": {
+              "type": "noauth"
+            }
+          }
+        },
+        {
+          "name": "Create Post Invalid (422)",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": "{{base_url}}/posts",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token_budi}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "title",
+                  "type": "text",
+                  "value": "   "
+                },
+                {
+                  "key": "content",
+                  "type": "text",
+                  "value": ""
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Create Post File Salah (422)",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": "{{base_url}}/posts",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token_budi}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "title",
+                  "type": "text",
+                  "value": "Belajar NestJS"
+                },
+                {
+                  "key": "content",
+                  "type": "text",
+                  "value": "Artikel pertama yang dibuat melalui REST API NestJS."
+                },
+                {
+                  "key": "file",
+                  "type": "file",
+                  "src": "contoh-file/Arduino.ino"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
